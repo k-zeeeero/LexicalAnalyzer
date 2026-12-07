@@ -1,0 +1,37 @@
+// TEST 1: Tamang program - dapat walang error
+mold named baseHero {
+    Name = "Hero";
+    Health = 100;
+    Speed = 2.5;
+    Alive = true;
+    void heal(int amount) {
+        Health += amount;
+    }
+}
+
+blueprint Hero from baseHero;
+
+int scores[3] = {90, 85, 77};
+int total = 0;
+
+for (int i = 0; i < 3; i++) {
+    total += scores[i];
+}
+
+Hero player = new instance Hero with (Name: "Juan", Health: 150);
+Hero npc = new instance Hero();
+
+if (total > 250) then {
+    print("Mataas ang score!");
+} else if (total > 200) {
+    print("Pwede na");
+} else {
+    print("Bawi next time");
+}
+
+while (player.Health > 0) {
+    player.Health -= 50;
+}
+
+int result = -2 ** 2 + 10 % 3;
+print(result);

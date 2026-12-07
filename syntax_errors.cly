@@ -1,0 +1,23 @@
+// Each numbered line below has one syntax error; the parser reports them all in one run
+int score = 100                                 // 1. missing ;
+print(score);
+mold baseEnemy {                                // 2. missing 'named' after mold
+    Type = "Orc";
+}
+mold named baseItem {
+    int Value = 50;                             // 3. mold fields have no type
+    Name = null;                                // 4. a mold field cannot be null
+}
+blueprint Item baseItem;                        // 5. missing 'from'
+Item potion = new Item();                       // 6. missing 'instance' after new
+if (score > 50 {                                // 7. missing ) after the condition
+    print("High score");
+}
+while (score > 0) then {                        // 8. 'then' only belongs after an if condition
+    score--;
+}
+x = = 5;                                        // 9. missing expression after =
+score + 1;                                      // 10. an expression alone is not a statement
+char grade = '';                                // 11. empty character literal
+int big = 3000000000;                           // warning only: too large for int
+print("Done");

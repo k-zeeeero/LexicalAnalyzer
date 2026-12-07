@@ -1,0 +1,16 @@
+// TEST 2: May sinadyang errors - dapat lahat ma-report sa isang run
+int lives = 3
+print(lives);
+mold baseBoss {
+    Power = 9000;
+}
+blueprint Boss baseBoss;
+Boss dragon = new Boss();
+if (lives > 0 {
+    print("Buhay pa");
+}
+lives * 2;
+char letter = '';
+int huge = 9999999999;
+int x = 5 @ 3;
+print("Tapos");

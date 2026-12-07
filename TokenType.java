@@ -1,17 +1,19 @@
+/**
+ * Every token the CLAY lexer can produce (Section 12.a of the CLAY proposal).
+ */
 public enum TokenType {
-    // Words (Sections 2, 4 and 5)
-    KEYWORD,
-    RESERVED_WORD,
+    // Words (Sections 2, 4 and 5); RES_WORD covers keywords and data types
+    RES_WORD,
     NOISE_WORD,
-    IDENTIFIER,
+    ID,
 
     // Constants (Section 4.c)
-    INT_LITERAL,
-    FLOAT_LITERAL,
-    STRING_LITERAL,
-    CHAR_LITERAL,
-    BOOL_LITERAL,
-    NULL_LITERAL,
+    INT_LIT,
+    FLOAT_LIT,
+    STR_LIT,
+    CHAR_LIT,
+    BOOL_LIT,
+    NULL_LIT,
 
     // Comments (Section 6)
     COMMENT,
@@ -22,17 +24,17 @@ public enum TokenType {
     MUL_OP,
     DIV_OP,
     MOD_OP,
-    EXPONENT_OP,
-    INCREMENT_OP,
-    DECREMENT_OP,
+    EXP_OP,
+    INC_OP,
+    DEC_OP,
 
     // Relational operators (Section 3.b)
-    LESS_OP,
-    GREATER_OP,
-    LESS_EQUAL_OP,
-    GREATER_EQUAL_OP,
-    EQUAL_OP,
-    NOT_EQUAL_OP,
+    LT_OP,
+    GT_OP,
+    LE_OP,
+    GE_OP,
+    EQ_OP,
+    NE_OP,
 
     // Logical operators (Section 3.b)
     NOT_OP,
@@ -41,23 +43,23 @@ public enum TokenType {
 
     // Assignment operators (Section 3.c)
     ASSIGN_OP,
-    ADD_ASSIGN_OP,
-    SUB_ASSIGN_OP,
-    MUL_ASSIGN_OP,
-    DIV_ASSIGN_OP,
-    MOD_ASSIGN_OP,
+    ADD_ASG_OP,
+    SUB_ASG_OP,
+    MUL_ASG_OP,
+    DIV_ASG_OP,
+    MOD_ASG_OP,
 
     // Delimiters and brackets (Section 8)
-    SEMICOLON,
-    COMMA,
-    COLON,
-    DOT,
-    LEFT_PAREN,
-    RIGHT_PAREN,
-    LEFT_BRACE,
-    RIGHT_BRACE,
-    LEFT_BRACKET,
-    RIGHT_BRACKET,
+    EOS_DEL,
+    COMMA_DEL,
+    COLON_DEL,
+    DOT_DEL,
+    LPAREN_DEL,
+    RPAREN_DEL,
+    LBRACE_DEL,
+    RBRACE_DEL,
+    LBRACKET_DEL,
+    RBRACKET_DEL,
 
     // Any lexeme that matches no rule (Section 12.c)
     INVALID

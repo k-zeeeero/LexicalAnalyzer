@@ -49,7 +49,9 @@ for (int i = 0; i < 3; i++) {
 }
 while (false) { }
 char tab = '\t';
+char empty = '';          // accepted as CHAR_LIT; the syntax analyzer rejects it
+int big = 3000000000;     // accepted as INT_LIT; the size is checked later
 
 // invalid lexemes (shown as INVALID, the lexer keeps going)
-2abc _hidden 1.2.3 @ # $ ? & | 'AB' 3000000000
+2abc _hidden 1.2.3 @ # $ ? & | 'AB' 3+++
 "no closing quote

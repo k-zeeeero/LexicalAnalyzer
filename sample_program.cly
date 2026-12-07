@@ -1,0 +1,58 @@
+// CLAY sample program: a correct program that uses every kind of statement
+/* Shape a mold, extract a blueprint, then build instances */
+
+mold named baseEnemy {
+    Type = "Orc";
+    Health = 50;
+    Speed = 1.5;
+
+    void takeDamage(int amount) {
+        Health -= amount;
+    }
+
+    bool isDefeated() {
+        return Health <= 0;
+    }
+}
+
+blueprint Enemy from baseEnemy;
+Enemy grunt = new instance Enemy();
+Enemy boss = new instance Enemy with (Type: "Dragon", Health: 500);
+boss.takeDamage(150);
+
+int calculateDamage(int base, int multiplier) {
+    int total = base * multiplier;
+    return total;
+}
+
+int hits[3] = {10, 20, 30};
+int sum = 0, i;
+for (i = 0; i < 3; i++) {
+    if (hits[i] == 20) {
+        continue;
+    }
+    sum += hits[i];
+}
+
+string playerName;
+print("Enter your name: ");
+playerName = scan();
+
+if (boss.Health > 100 && !grunt.isDefeated()) then {
+    print(boss.Type + " is a boss enemy!");
+} else if (boss.Health > 0) then {
+    print("Almost there, " + playerName);
+} else {
+    print("Victory!");
+}
+
+int countdown = 3;
+while (countdown > 0) {
+    countdown--;
+    if (countdown == 1) {
+        break;
+    }
+}
+
+float power = -2 ** 2 + calculateDamage(sum, 2) / 1.5;
+print("Power: " + power);

@@ -1,0 +1,259 @@
+CLAY SYNTAX ANALYZER - PARSE TREE
+Source file: test_tama.cly
+
+<Program>
+|-- <MoldDecl>
+|   |-- RES_WORD: mold
+|   |-- NOISE_WORD: named
+|   |-- ID: baseHero
+|   |-- LBRACE_DEL: {
+|   |-- <FieldInit>
+|   |   |-- ID: Name
+|   |   |-- ASSIGN_OP: =
+|   |   |-- <FieldValue>
+|   |   |   `-- STR_LIT: "Hero"
+|   |   `-- EOS_DEL: ;
+|   |-- <FieldInit>
+|   |   |-- ID: Health
+|   |   |-- ASSIGN_OP: =
+|   |   |-- <FieldValue>
+|   |   |   `-- INT_LIT: 100
+|   |   `-- EOS_DEL: ;
+|   |-- <FieldInit>
+|   |   |-- ID: Speed
+|   |   |-- ASSIGN_OP: =
+|   |   |-- <FieldValue>
+|   |   |   `-- FLOAT_LIT: 2.5
+|   |   `-- EOS_DEL: ;
+|   |-- <FieldInit>
+|   |   |-- ID: Alive
+|   |   |-- ASSIGN_OP: =
+|   |   |-- <FieldValue>
+|   |   |   `-- BOOL_LIT: true
+|   |   `-- EOS_DEL: ;
+|   |-- <FunctionDecl>
+|   |   |-- RES_WORD: void
+|   |   |-- ID: heal
+|   |   |-- LPAREN_DEL: (
+|   |   |-- <Params>
+|   |   |   `-- <Param>
+|   |   |       |-- <Type>
+|   |   |       |   `-- RES_WORD: int
+|   |   |       `-- ID: amount
+|   |   |-- RPAREN_DEL: )
+|   |   `-- <Block>
+|   |       |-- LBRACE_DEL: {
+|   |       |-- <Assignment>
+|   |       |   |-- ID: Health
+|   |       |   |-- ADD_ASG_OP: +=
+|   |       |   |-- ID: amount
+|   |       |   `-- EOS_DEL: ;
+|   |       `-- RBRACE_DEL: }
+|   `-- RBRACE_DEL: }
+|-- <BlueprintDecl>
+|   |-- RES_WORD: blueprint
+|   |-- ID: Hero
+|   |-- RES_WORD: from
+|   |-- ID: baseHero
+|   `-- EOS_DEL: ;
+|-- <Declaration>
+|   |-- <Type>
+|   |   `-- RES_WORD: int
+|   |-- <VarDecl>
+|   |   |-- ID: scores
+|   |   |-- LBRACKET_DEL: [
+|   |   |-- INT_LIT: 3
+|   |   |-- RBRACKET_DEL: ]
+|   |   |-- ASSIGN_OP: =
+|   |   `-- <ArrayValues>
+|   |       |-- LBRACE_DEL: {
+|   |       |-- INT_LIT: 90
+|   |       |-- COMMA_DEL: ,
+|   |       |-- INT_LIT: 85
+|   |       |-- COMMA_DEL: ,
+|   |       |-- INT_LIT: 77
+|   |       `-- RBRACE_DEL: }
+|   `-- EOS_DEL: ;
+|-- <Declaration>
+|   |-- <Type>
+|   |   `-- RES_WORD: int
+|   |-- <VarDecl>
+|   |   |-- ID: total
+|   |   |-- ASSIGN_OP: =
+|   |   `-- INT_LIT: 0
+|   `-- EOS_DEL: ;
+|-- <ForStmt>
+|   |-- RES_WORD: for
+|   |-- LPAREN_DEL: (
+|   |-- <ForInit>
+|   |   `-- <Declaration>
+|   |       |-- <Type>
+|   |       |   `-- RES_WORD: int
+|   |       `-- <VarDecl>
+|   |           |-- ID: i
+|   |           |-- ASSIGN_OP: =
+|   |           `-- INT_LIT: 0
+|   |-- EOS_DEL: ;
+|   |-- <ForCondition>
+|   |   `-- <RelExpr>
+|   |       |-- ID: i
+|   |       |-- LT_OP: <
+|   |       `-- INT_LIT: 3
+|   |-- EOS_DEL: ;
+|   |-- <ForUpdate>
+|   |   `-- <IncDecStmt>
+|   |       `-- <PostfixExpr>
+|   |           |-- ID: i
+|   |           `-- INC_OP: ++
+|   |-- RPAREN_DEL: )
+|   `-- <Block>
+|       |-- LBRACE_DEL: {
+|       |-- <Assignment>
+|       |   |-- ID: total
+|       |   |-- ADD_ASG_OP: +=
+|       |   |-- <PostfixExpr>
+|       |   |   |-- ID: scores
+|       |   |   `-- <Index>
+|       |   |       |-- LBRACKET_DEL: [
+|       |   |       |-- ID: i
+|       |   |       `-- RBRACKET_DEL: ]
+|       |   `-- EOS_DEL: ;
+|       `-- RBRACE_DEL: }
+|-- <Declaration>
+|   |-- <Type>
+|   |   `-- ID: Hero
+|   |-- <VarDecl>
+|   |   |-- ID: player
+|   |   |-- ASSIGN_OP: =
+|   |   `-- <NewExpr>
+|   |       |-- RES_WORD: new
+|   |       |-- NOISE_WORD: instance
+|   |       |-- ID: Hero
+|   |       |-- NOISE_WORD: with
+|   |       |-- LPAREN_DEL: (
+|   |       |-- <FieldArg>
+|   |       |   |-- ID: Name
+|   |       |   |-- COLON_DEL: :
+|   |       |   `-- STR_LIT: "Juan"
+|   |       |-- COMMA_DEL: ,
+|   |       |-- <FieldArg>
+|   |       |   |-- ID: Health
+|   |       |   |-- COLON_DEL: :
+|   |       |   `-- INT_LIT: 150
+|   |       `-- RPAREN_DEL: )
+|   `-- EOS_DEL: ;
+|-- <Declaration>
+|   |-- <Type>
+|   |   `-- ID: Hero
+|   |-- <VarDecl>
+|   |   |-- ID: npc
+|   |   |-- ASSIGN_OP: =
+|   |   `-- <NewExpr>
+|   |       |-- RES_WORD: new
+|   |       |-- NOISE_WORD: instance
+|   |       |-- ID: Hero
+|   |       |-- LPAREN_DEL: (
+|   |       `-- RPAREN_DEL: )
+|   `-- EOS_DEL: ;
+|-- <IfStmt>
+|   |-- RES_WORD: if
+|   |-- LPAREN_DEL: (
+|   |-- <RelExpr>
+|   |   |-- ID: total
+|   |   |-- GT_OP: >
+|   |   `-- INT_LIT: 250
+|   |-- RPAREN_DEL: )
+|   |-- NOISE_WORD: then
+|   |-- <Block>
+|   |   |-- LBRACE_DEL: {
+|   |   |-- <PrintStmt>
+|   |   |   |-- RES_WORD: print
+|   |   |   |-- LPAREN_DEL: (
+|   |   |   |-- STR_LIT: "Mataas ang score!"
+|   |   |   |-- RPAREN_DEL: )
+|   |   |   `-- EOS_DEL: ;
+|   |   `-- RBRACE_DEL: }
+|   |-- <ElseIfClause>
+|   |   |-- RES_WORD: else
+|   |   |-- RES_WORD: if
+|   |   |-- LPAREN_DEL: (
+|   |   |-- <RelExpr>
+|   |   |   |-- ID: total
+|   |   |   |-- GT_OP: >
+|   |   |   `-- INT_LIT: 200
+|   |   |-- RPAREN_DEL: )
+|   |   `-- <Block>
+|   |       |-- LBRACE_DEL: {
+|   |       |-- <PrintStmt>
+|   |       |   |-- RES_WORD: print
+|   |       |   |-- LPAREN_DEL: (
+|   |       |   |-- STR_LIT: "Pwede na"
+|   |       |   |-- RPAREN_DEL: )
+|   |       |   `-- EOS_DEL: ;
+|   |       `-- RBRACE_DEL: }
+|   `-- <ElseClause>
+|       |-- RES_WORD: else
+|       `-- <Block>
+|           |-- LBRACE_DEL: {
+|           |-- <PrintStmt>
+|           |   |-- RES_WORD: print
+|           |   |-- LPAREN_DEL: (
+|           |   |-- STR_LIT: "Bawi next time"
+|           |   |-- RPAREN_DEL: )
+|           |   `-- EOS_DEL: ;
+|           `-- RBRACE_DEL: }
+|-- <WhileStmt>
+|   |-- RES_WORD: while
+|   |-- LPAREN_DEL: (
+|   |-- <RelExpr>
+|   |   |-- <PostfixExpr>
+|   |   |   |-- ID: player
+|   |   |   `-- <Member>
+|   |   |       |-- DOT_DEL: .
+|   |   |       `-- ID: Health
+|   |   |-- GT_OP: >
+|   |   `-- INT_LIT: 0
+|   |-- RPAREN_DEL: )
+|   `-- <Block>
+|       |-- LBRACE_DEL: {
+|       |-- <Assignment>
+|       |   |-- <PostfixExpr>
+|       |   |   |-- ID: player
+|       |   |   `-- <Member>
+|       |   |       |-- DOT_DEL: .
+|       |   |       `-- ID: Health
+|       |   |-- SUB_ASG_OP: -=
+|       |   |-- INT_LIT: 50
+|       |   `-- EOS_DEL: ;
+|       `-- RBRACE_DEL: }
+|-- <Declaration>
+|   |-- <Type>
+|   |   `-- RES_WORD: int
+|   |-- <VarDecl>
+|   |   |-- ID: result
+|   |   |-- ASSIGN_OP: =
+|   |   `-- <AddExpr>
+|   |       |-- <UnaryExpr>
+|   |       |   |-- SUB_OP: -
+|   |       |   `-- <PowerExpr>
+|   |       |       |-- INT_LIT: 2
+|   |       |       |-- EXP_OP: **
+|   |       |       `-- INT_LIT: 2
+|   |       |-- ADD_OP: +
+|   |       `-- <MulExpr>
+|   |           |-- INT_LIT: 10
+|   |           |-- MOD_OP: %
+|   |           `-- INT_LIT: 3
+|   `-- EOS_DEL: ;
+`-- <PrintStmt>
+    |-- RES_WORD: print
+    |-- LPAREN_DEL: (
+    |-- ID: result
+    |-- RPAREN_DEL: )
+    `-- EOS_DEL: ;
+
+Lexical errors (INVALID tokens, skipped by the parser): 0
+Syntax errors: 0
+Warnings: 0
+
+Result: no errors. The program is syntactically correct.

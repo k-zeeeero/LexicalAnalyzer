@@ -1,141 +1,213 @@
 CLAY LEXICAL ANALYZER - SYMBOL TABLE
-Source file: errors.cly
+Source file: test_tama.cly
 
-+-----+------+------------------------------------------+----------------+
-| No. | Line | Lexeme                                   | Token          |
-+=====+======+==========================================+================+
-| 1   | 1    | // Each line below has one kind of le... | COMMENT        |
-| 2   | 2    | int                                      | RESERVED_WORD  |
-| 3   | 2    | 2abc                                     | INVALID        |
-| 4   | 2    | =                                        | ASSIGN_OP      |
-| 5   | 2    | 5                                        | INT_LITERAL    |
-| 6   | 2    | ;                                        | SEMICOLON      |
-| 7   | 3    | int                                      | RESERVED_WORD  |
-| 8   | 3    | 9_lives                                  | INVALID        |
-| 9   | 3    | =                                        | ASSIGN_OP      |
-| 10  | 3    | 3                                        | INT_LITERAL    |
-| 11  | 3    | ;                                        | SEMICOLON      |
-| 12  | 4    | string                                   | RESERVED_WORD  |
-| 13  | 4    | _hidden                                  | INVALID        |
-| 14  | 4    | =                                        | ASSIGN_OP      |
-| 15  | 4    | "secret"                                 | STRING_LITERAL |
-| 16  | 4    | ;                                        | SEMICOLON      |
-| 17  | 5    | int                                      | RESERVED_WORD  |
-| 18  | 5    | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa... | INVALID        |
-| 19  | 5    | =                                        | ASSIGN_OP      |
-| 20  | 5    | 1                                        | INT_LITERAL    |
-| 21  | 5    | ;                                        | SEMICOLON      |
-| 22  | 6    | float                                    | RESERVED_WORD  |
-| 23  | 6    | version                                  | IDENTIFIER     |
-| 24  | 6    | =                                        | ASSIGN_OP      |
-| 25  | 6    | 1.2.3                                    | INVALID        |
-| 26  | 6    | ;                                        | SEMICOLON      |
-| 27  | 7    | float                                    | RESERVED_WORD  |
-| 28  | 7    | speed                                    | IDENTIFIER     |
-| 29  | 7    | =                                        | ASSIGN_OP      |
-| 30  | 7    | 5.x                                      | INVALID        |
-| 31  | 7    | ;                                        | SEMICOLON      |
-| 32  | 8    | int                                      | RESERVED_WORD  |
-| 33  | 8    | big                                      | IDENTIFIER     |
-| 34  | 8    | =                                        | ASSIGN_OP      |
-| 35  | 8    | 3000000000                               | INVALID        |
-| 36  | 8    | ;                                        | SEMICOLON      |
-| 37  | 9    | int                                      | RESERVED_WORD  |
-| 38  | 9    | cost                                     | IDENTIFIER     |
-| 39  | 9    | =                                        | ASSIGN_OP      |
-| 40  | 9    | 100                                      | INT_LITERAL    |
-| 41  | 9    | @                                        | INVALID        |
-| 42  | 9    | 2                                        | INT_LITERAL    |
-| 43  | 9    | ;                                        | SEMICOLON      |
-| 44  | 10   | int                                      | RESERVED_WORD  |
-| 45  | 10   | tag                                      | IDENTIFIER     |
-| 46  | 10   | =                                        | ASSIGN_OP      |
-| 47  | 10   | #                                        | INVALID        |
-| 48  | 10   | 5                                        | INT_LITERAL    |
-| 49  | 10   | ;                                        | SEMICOLON      |
-| 50  | 11   | int                                      | RESERVED_WORD  |
-| 51  | 11   | money                                    | IDENTIFIER     |
-| 52  | 11   | =                                        | ASSIGN_OP      |
-| 53  | 11   | $                                        | INVALID        |
-| 54  | 11   | 50                                       | INT_LITERAL    |
-| 55  | 11   | ;                                        | SEMICOLON      |
-| 56  | 12   | bool                                     | RESERVED_WORD  |
-| 57  | 12   | ok                                       | IDENTIFIER     |
-| 58  | 12   | =                                        | ASSIGN_OP      |
-| 59  | 12   | isReady                                  | IDENTIFIER     |
-| 60  | 12   | ?                                        | INVALID        |
-| 61  | 12   | ;                                        | SEMICOLON      |
-| 62  | 13   | if                                       | KEYWORD        |
-| 63  | 13   | (                                        | LEFT_PAREN     |
-| 64  | 13   | a                                        | IDENTIFIER     |
-| 65  | 13   | &                                        | INVALID        |
-| 66  | 13   | b                                        | IDENTIFIER     |
-| 67  | 13   | )                                        | RIGHT_PAREN    |
-| 68  | 13   | then                                     | NOISE_WORD     |
-| 69  | 13   | {                                        | LEFT_BRACE     |
-| 70  | 13   | print                                    | KEYWORD        |
-| 71  | 13   | (                                        | LEFT_PAREN     |
-| 72  | 13   | "and"                                    | STRING_LITERAL |
-| 73  | 13   | )                                        | RIGHT_PAREN    |
-| 74  | 13   | ;                                        | SEMICOLON      |
-| 75  | 13   | }                                        | RIGHT_BRACE    |
-| 76  | 14   | if                                       | KEYWORD        |
-| 77  | 14   | (                                        | LEFT_PAREN     |
-| 78  | 14   | a                                        | IDENTIFIER     |
-| 79  | 14   | |                                        | INVALID        |
-| 80  | 14   | b                                        | IDENTIFIER     |
-| 81  | 14   | )                                        | RIGHT_PAREN    |
-| 82  | 14   | then                                     | NOISE_WORD     |
-| 83  | 14   | {                                        | LEFT_BRACE     |
-| 84  | 14   | print                                    | KEYWORD        |
-| 85  | 14   | (                                        | LEFT_PAREN     |
-| 86  | 14   | "or"                                     | STRING_LITERAL |
-| 87  | 14   | )                                        | RIGHT_PAREN    |
-| 88  | 14   | ;                                        | SEMICOLON      |
-| 89  | 14   | }                                        | RIGHT_BRACE    |
-| 90  | 15   | char                                     | RESERVED_WORD  |
-| 91  | 15   | grade                                    | IDENTIFIER     |
-| 92  | 15   | =                                        | ASSIGN_OP      |
-| 93  | 15   | 'AB'                                     | INVALID        |
-| 94  | 15   | ;                                        | SEMICOLON      |
-| 95  | 16   | char                                     | RESERVED_WORD  |
-| 96  | 16   | none                                     | IDENTIFIER     |
-| 97  | 16   | =                                        | ASSIGN_OP      |
-| 98  | 16   | ''                                       | INVALID        |
-| 99  | 16   | ;                                        | SEMICOLON      |
-| 100 | 17   | char                                     | RESERVED_WORD  |
-| 101 | 17   | open                                     | IDENTIFIER     |
-| 102 | 17   | =                                        | ASSIGN_OP      |
-| 103 | 17   | 'a                                       | INVALID        |
-| 104 | 18   | string                                   | RESERVED_WORD  |
-| 105 | 18   | bad                                      | IDENTIFIER     |
-| 106 | 18   | =                                        | ASSIGN_OP      |
-| 107 | 18   | "bad \q escape"                          | INVALID        |
-| 108 | 18   | ;                                        | SEMICOLON      |
-| 109 | 19   | string                                   | RESERVED_WORD  |
-| 110 | 19   | msg                                      | IDENTIFIER     |
-| 111 | 19   | =                                        | ASSIGN_OP      |
-| 112 | 19   | "no closing quote                        | INVALID        |
-| 113 | 20   | print                                    | KEYWORD        |
-| 114 | 20   | (                                        | LEFT_PAREN     |
-| 115 | 20   | "this line is fine"                      | STRING_LITERAL |
-| 116 | 20   | )                                        | RIGHT_PAREN    |
-| 117 | 20   | ;                                        | SEMICOLON      |
-| 118 | 21   | /* this comment never closes\nint x =... | INVALID        |
-+-----+------+------------------------------------------+----------------+
++-----+------+------------------------------------------+--------------+
+| No. | Line | Lexeme                                   | Token        |
++=====+======+==========================================+==============+
+| 1   | 1    | // TEST 1: Tamang program - dapat wal... | COMMENT      |
+| 2   | 2    | mold                                     | RES_WORD     |
+| 3   | 2    | named                                    | NOISE_WORD   |
+| 4   | 2    | baseHero                                 | ID           |
+| 5   | 2    | {                                        | LBRACE_DEL   |
+| 6   | 3    | Name                                     | ID           |
+| 7   | 3    | =                                        | ASSIGN_OP    |
+| 8   | 3    | "Hero"                                   | STR_LIT      |
+| 9   | 3    | ;                                        | EOS_DEL      |
+| 10  | 4    | Health                                   | ID           |
+| 11  | 4    | =                                        | ASSIGN_OP    |
+| 12  | 4    | 100                                      | INT_LIT      |
+| 13  | 4    | ;                                        | EOS_DEL      |
+| 14  | 5    | Speed                                    | ID           |
+| 15  | 5    | =                                        | ASSIGN_OP    |
+| 16  | 5    | 2.5                                      | FLOAT_LIT    |
+| 17  | 5    | ;                                        | EOS_DEL      |
+| 18  | 6    | Alive                                    | ID           |
+| 19  | 6    | =                                        | ASSIGN_OP    |
+| 20  | 6    | true                                     | BOOL_LIT     |
+| 21  | 6    | ;                                        | EOS_DEL      |
+| 22  | 7    | void                                     | RES_WORD     |
+| 23  | 7    | heal                                     | ID           |
+| 24  | 7    | (                                        | LPAREN_DEL   |
+| 25  | 7    | int                                      | RES_WORD     |
+| 26  | 7    | amount                                   | ID           |
+| 27  | 7    | )                                        | RPAREN_DEL   |
+| 28  | 7    | {                                        | LBRACE_DEL   |
+| 29  | 8    | Health                                   | ID           |
+| 30  | 8    | +=                                       | ADD_ASG_OP   |
+| 31  | 8    | amount                                   | ID           |
+| 32  | 8    | ;                                        | EOS_DEL      |
+| 33  | 9    | }                                        | RBRACE_DEL   |
+| 34  | 10   | }                                        | RBRACE_DEL   |
+| 35  | 12   | blueprint                                | RES_WORD     |
+| 36  | 12   | Hero                                     | ID           |
+| 37  | 12   | from                                     | RES_WORD     |
+| 38  | 12   | baseHero                                 | ID           |
+| 39  | 12   | ;                                        | EOS_DEL      |
+| 40  | 14   | int                                      | RES_WORD     |
+| 41  | 14   | scores                                   | ID           |
+| 42  | 14   | [                                        | LBRACKET_DEL |
+| 43  | 14   | 3                                        | INT_LIT      |
+| 44  | 14   | ]                                        | RBRACKET_DEL |
+| 45  | 14   | =                                        | ASSIGN_OP    |
+| 46  | 14   | {                                        | LBRACE_DEL   |
+| 47  | 14   | 90                                       | INT_LIT      |
+| 48  | 14   | ,                                        | COMMA_DEL    |
+| 49  | 14   | 85                                       | INT_LIT      |
+| 50  | 14   | ,                                        | COMMA_DEL    |
+| 51  | 14   | 77                                       | INT_LIT      |
+| 52  | 14   | }                                        | RBRACE_DEL   |
+| 53  | 14   | ;                                        | EOS_DEL      |
+| 54  | 15   | int                                      | RES_WORD     |
+| 55  | 15   | total                                    | ID           |
+| 56  | 15   | =                                        | ASSIGN_OP    |
+| 57  | 15   | 0                                        | INT_LIT      |
+| 58  | 15   | ;                                        | EOS_DEL      |
+| 59  | 17   | for                                      | RES_WORD     |
+| 60  | 17   | (                                        | LPAREN_DEL   |
+| 61  | 17   | int                                      | RES_WORD     |
+| 62  | 17   | i                                        | ID           |
+| 63  | 17   | =                                        | ASSIGN_OP    |
+| 64  | 17   | 0                                        | INT_LIT      |
+| 65  | 17   | ;                                        | EOS_DEL      |
+| 66  | 17   | i                                        | ID           |
+| 67  | 17   | <                                        | LT_OP        |
+| 68  | 17   | 3                                        | INT_LIT      |
+| 69  | 17   | ;                                        | EOS_DEL      |
+| 70  | 17   | i                                        | ID           |
+| 71  | 17   | ++                                       | INC_OP       |
+| 72  | 17   | )                                        | RPAREN_DEL   |
+| 73  | 17   | {                                        | LBRACE_DEL   |
+| 74  | 18   | total                                    | ID           |
+| 75  | 18   | +=                                       | ADD_ASG_OP   |
+| 76  | 18   | scores                                   | ID           |
+| 77  | 18   | [                                        | LBRACKET_DEL |
+| 78  | 18   | i                                        | ID           |
+| 79  | 18   | ]                                        | RBRACKET_DEL |
+| 80  | 18   | ;                                        | EOS_DEL      |
+| 81  | 19   | }                                        | RBRACE_DEL   |
+| 82  | 21   | Hero                                     | ID           |
+| 83  | 21   | player                                   | ID           |
+| 84  | 21   | =                                        | ASSIGN_OP    |
+| 85  | 21   | new                                      | RES_WORD     |
+| 86  | 21   | instance                                 | NOISE_WORD   |
+| 87  | 21   | Hero                                     | ID           |
+| 88  | 21   | with                                     | NOISE_WORD   |
+| 89  | 21   | (                                        | LPAREN_DEL   |
+| 90  | 21   | Name                                     | ID           |
+| 91  | 21   | :                                        | COLON_DEL    |
+| 92  | 21   | "Juan"                                   | STR_LIT      |
+| 93  | 21   | ,                                        | COMMA_DEL    |
+| 94  | 21   | Health                                   | ID           |
+| 95  | 21   | :                                        | COLON_DEL    |
+| 96  | 21   | 150                                      | INT_LIT      |
+| 97  | 21   | )                                        | RPAREN_DEL   |
+| 98  | 21   | ;                                        | EOS_DEL      |
+| 99  | 22   | Hero                                     | ID           |
+| 100 | 22   | npc                                      | ID           |
+| 101 | 22   | =                                        | ASSIGN_OP    |
+| 102 | 22   | new                                      | RES_WORD     |
+| 103 | 22   | instance                                 | NOISE_WORD   |
+| 104 | 22   | Hero                                     | ID           |
+| 105 | 22   | (                                        | LPAREN_DEL   |
+| 106 | 22   | )                                        | RPAREN_DEL   |
+| 107 | 22   | ;                                        | EOS_DEL      |
+| 108 | 24   | if                                       | RES_WORD     |
+| 109 | 24   | (                                        | LPAREN_DEL   |
+| 110 | 24   | total                                    | ID           |
+| 111 | 24   | >                                        | GT_OP        |
+| 112 | 24   | 250                                      | INT_LIT      |
+| 113 | 24   | )                                        | RPAREN_DEL   |
+| 114 | 24   | then                                     | NOISE_WORD   |
+| 115 | 24   | {                                        | LBRACE_DEL   |
+| 116 | 25   | print                                    | RES_WORD     |
+| 117 | 25   | (                                        | LPAREN_DEL   |
+| 118 | 25   | "Mataas ang score!"                      | STR_LIT      |
+| 119 | 25   | )                                        | RPAREN_DEL   |
+| 120 | 25   | ;                                        | EOS_DEL      |
+| 121 | 26   | }                                        | RBRACE_DEL   |
+| 122 | 26   | else                                     | RES_WORD     |
+| 123 | 26   | if                                       | RES_WORD     |
+| 124 | 26   | (                                        | LPAREN_DEL   |
+| 125 | 26   | total                                    | ID           |
+| 126 | 26   | >                                        | GT_OP        |
+| 127 | 26   | 200                                      | INT_LIT      |
+| 128 | 26   | )                                        | RPAREN_DEL   |
+| 129 | 26   | {                                        | LBRACE_DEL   |
+| 130 | 27   | print                                    | RES_WORD     |
+| 131 | 27   | (                                        | LPAREN_DEL   |
+| 132 | 27   | "Pwede na"                               | STR_LIT      |
+| 133 | 27   | )                                        | RPAREN_DEL   |
+| 134 | 27   | ;                                        | EOS_DEL      |
+| 135 | 28   | }                                        | RBRACE_DEL   |
+| 136 | 28   | else                                     | RES_WORD     |
+| 137 | 28   | {                                        | LBRACE_DEL   |
+| 138 | 29   | print                                    | RES_WORD     |
+| 139 | 29   | (                                        | LPAREN_DEL   |
+| 140 | 29   | "Bawi next time"                         | STR_LIT      |
+| 141 | 29   | )                                        | RPAREN_DEL   |
+| 142 | 29   | ;                                        | EOS_DEL      |
+| 143 | 30   | }                                        | RBRACE_DEL   |
+| 144 | 32   | while                                    | RES_WORD     |
+| 145 | 32   | (                                        | LPAREN_DEL   |
+| 146 | 32   | player                                   | ID           |
+| 147 | 32   | .                                        | DOT_DEL      |
+| 148 | 32   | Health                                   | ID           |
+| 149 | 32   | >                                        | GT_OP        |
+| 150 | 32   | 0                                        | INT_LIT      |
+| 151 | 32   | )                                        | RPAREN_DEL   |
+| 152 | 32   | {                                        | LBRACE_DEL   |
+| 153 | 33   | player                                   | ID           |
+| 154 | 33   | .                                        | DOT_DEL      |
+| 155 | 33   | Health                                   | ID           |
+| 156 | 33   | -=                                       | SUB_ASG_OP   |
+| 157 | 33   | 50                                       | INT_LIT      |
+| 158 | 33   | ;                                        | EOS_DEL      |
+| 159 | 34   | }                                        | RBRACE_DEL   |
+| 160 | 36   | int                                      | RES_WORD     |
+| 161 | 36   | result                                   | ID           |
+| 162 | 36   | =                                        | ASSIGN_OP    |
+| 163 | 36   | -                                        | SUB_OP       |
+| 164 | 36   | 2                                        | INT_LIT      |
+| 165 | 36   | **                                       | EXP_OP       |
+| 166 | 36   | 2                                        | INT_LIT      |
+| 167 | 36   | +                                        | ADD_OP       |
+| 168 | 36   | 10                                       | INT_LIT      |
+| 169 | 36   | %                                        | MOD_OP       |
+| 170 | 36   | 3                                        | INT_LIT      |
+| 171 | 36   | ;                                        | EOS_DEL      |
+| 172 | 37   | print                                    | RES_WORD     |
+| 173 | 37   | (                                        | LPAREN_DEL   |
+| 174 | 37   | result                                   | ID           |
+| 175 | 37   | )                                        | RPAREN_DEL   |
+| 176 | 37   | ;                                        | EOS_DEL      |
++-----+------+------------------------------------------+--------------+
 
-Total tokens: 118
-  ASSIGN_OP       16
-  COMMENT         1
-  IDENTIFIER      17
-  INT_LITERAL     7
-  INVALID         19
-  KEYWORD         5
-  LEFT_BRACE      2
-  LEFT_PAREN      5
-  NOISE_WORD      2
-  RESERVED_WORD   16
-  RIGHT_BRACE     2
-  RIGHT_PAREN     5
-  SEMICOLON       17
-  STRING_LITERAL  4
+Total tokens: 176
+  ADD_ASG_OP    2
+  ADD_OP        1
+  ASSIGN_OP     10
+  BOOL_LIT      1
+  COLON_DEL     2
+  COMMA_DEL     3
+  COMMENT       1
+  DOT_DEL       2
+  EOS_DEL       19
+  EXP_OP        1
+  FLOAT_LIT     1
+  GT_OP         3
+  ID            35
+  INC_OP        1
+  INT_LIT       17
+  LBRACE_DEL    8
+  LBRACKET_DEL  2
+  LPAREN_DEL    11
+  LT_OP         1
+  MOD_OP        1
+  NOISE_WORD    5
+  RBRACE_DEL    8
+  RBRACKET_DEL  2
+  RES_WORD      21
+  RPAREN_DEL    11
+  STR_LIT       5
+  SUB_ASG_OP    1
+  SUB_OP        1
